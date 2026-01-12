@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BayyzBerakDiCelana | Futuristic Food</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#020617;
+    --panel:#0b1220;
+    --neon:#00f7ff;
+    --red:#ff003c;
+    --gold:#c7a14a;
+    --text:#eaeaea;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    background:radial-gradient(circle at top,#111827,#020617);
+    color:var(--text);
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+/* ===== LANDING PAGE ===== */
+.landing{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+}
+
+.landing-box{
+    max-width:800px;
+    background:linear-gradient(180deg,var(--panel),#020617);
+    border-radius:30px;
+    padding:70px 40px;
+    border:1px solid rgba(255,255,255,0.06);
+    box-shadow:0 30px 60px rgba(0,0,0,0.8);
+}
+
+.landing h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:3.5rem;
+    color:var(--neon);
+    text-shadow:0 0 25px rgba(0,247,255,0.6);
+}
+
+.landing p{
+    margin:25px 0;
+    color:#aaa;
+    font-size:1.1rem;
+    line-height:1.8;
+}
+
+.enter-btn{
+    padding:16px 40px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,var(--red),#ff4d6d);
+    color:white;
+    font-size:1.1rem;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+.enter-btn:hover{
+    box-shadow:0 0 30px rgba(255,0,60,.7);
+    transform:scale(1.08);
+}
+
+/* ===== BUY PAGE ===== */
+.buy{
+    padding:80px 20px;
+}
+
+.header-buy{
+    text-align:center;
+    margin-bottom:60px;
+}
+.header-buy h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:2.5rem;
+    color:var(--neon);
+}
+.header-buy p{
+    color:#999;
+    margin-top:10px;
+}
+
+/* MENU */
+.menu{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:linear-gradient(180deg,var(--panel),#020617);
+    border-radius:22px;
+    padding:30px;
+    border:1px solid rgba(255,255,255,0.06);
+    transition:.4s;
+}
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(0,247,255,0.25);
+}
+
+.card h3{
+    font-family:'Orbitron',sans-serif;
+    color:var(--neon);
+    margin-bottom:10px;
+}
+
+.price{
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.desc{
+    font-size:.95rem;
+    line-height:1.7;
+    color:#ccc;
+    margin-bottom:20px;
+}
+
+.btn{
+    padding:12px 22px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(135deg,var(--red),#ff4d6d);
+    color:white;
+    font-weight:600;
+    cursor:pointer;
+}
+
+/* CART */
+.cart{
+    max-width:1100px;
+    margin:80px auto 0;
+    background:linear-gradient(180deg,var(--panel),#020617);
+    border-radius:25px;
+    padding:35px;
+    border:1px solid rgba(255,255,255,0.06);
+}
+.cart h4{
+    font-family:'Orbitron',sans-serif;
+    color:var(--neon);
+    margin-bottom:20px;
+}
+.cart ul{
+    list-style:none;
+    margin-bottom:20px;
+}
+.cart li{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dashed rgba(255,255,255,.15);
+    padding-bottom:6px;
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    font-size:.85rem;
+    color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING PAGE -->
+<section class="landing">
+    <div class="landing-box">
+        <h1>BayyzBerakDiCelana</h1>
+        <p>
+            Futuristic Asian Street Food Experience.  
+            Rasa brutal, desain modern, sistem cepat.  
+            Seblak, Mie Ayam, dan Pangsit dalam satu ekosistem digital.
+        </p>
+        <a href="#buy">
+            <button class="enter-btn">Masuk & Order</button>
+        </a>
+    </div>
+</section>
+
+<!-- BUY PAGE -->
+<section class="buy" id="buy">
+    <div class="header-buy">
+        <h2>Menu & Order</h2>
+        <p>Pilih menu, masukkan keranjang, checkout via WhatsApp</p>
+    </div>
+
+    <div class="menu">
+        <div class="card">
+            <h3>Seblak</h3>
+            <div class="price">Rp 10.000</div>
+            <div class="desc">
+                Kerupuk basah kenyal dengan kuah pedas rempah Asia,
+                aroma bawang dan cabai yang tajam,
+                menciptakan sensasi panas nagih.
+            </div>
+            <button class="btn" onclick="addToCart('Seblak',10000)">Tambah</button>
+        </div>
+
+        <div class="card">
+            <h3>Mie Ayam</h3>
+            <div class="price">Rp 15.000</div>
+            <div class="desc">
+                Mie oriental Jepang–China,
+                ayam kecap gurih,
+                minyak bawang premium,
+                dan kuah kaldu bersih berkelas.
+            </div>
+            <button class="btn" onclick="addToCart('Mie Ayam',15000)">Tambah</button>
+        </div>
+
+        <div class="card">
+            <h3>Pangsit</h3>
+            <div class="price">Rp 5.000</div>
+            <div class="desc">
+                Pangsit goreng keemasan,
+                isian daging berbumbu khas Asia Timur,
+                cocok sebagai side dish premium.
+            </div>
+            <button class="btn" onclick="addToCart('Pangsit',5000)">Tambah</button>
+        </div>
+    </div>
+
+    <div class="cart">
+        <h4>Keranjang</h4>
+        <ul id="cartItems"></ul>
+        <strong id="total">Total: Rp 0</strong><br><br>
+        <button class="btn" onclick="checkout()">Checkout WhatsApp</button>
+    </div>
+</section>
+
+<footer>
+© 2026 BayyzBerakDiCelana • Neo Asian Food System
+</footer>
+
+<script>
+let cart=[], total=0;
+
+function addToCart(name,price){
+    cart.push({name,price});
+    total+=price;
+    renderCart();
+}
+
+function renderCart(){
+    const list=document.getElementById("cartItems");
+    list.innerHTML="";
+    cart.forEach(i=>{
+        const li=document.createElement("li");
+        li.innerHTML=`<span>${i.name}</span><span>Rp ${i.price.toLocaleString()}</span>`;
+        list.appendChild(li);
+    });
+    document.getElementById("total").innerText="Total: Rp "+total.toLocaleString();
+}
+
+function checkout(){
+    if(cart.length===0){
+        alert("Keranjang masih kosong!");
+        return;
+    }
+    let msg="Halo BayyzBerakDiCelana,%0ASaya ingin pesan:%0A";
+    cart.forEach(i=>msg+=`- ${i.name} (Rp ${i.price})%0A`);
+    msg+=`%0ATotal: Rp ${total}`;
+    window.open(`https://wa.me/6285811696114?text=${msg}`,"_blank");
+}
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Customer Support</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#020617;
+  --glass:rgba(255,255,255,.06);
+  --neon:#00f7ff;
+  --pink:#ff4d9a;
+  --purple:#7c7cff;
+  --text:#eaeaea;
+  --muted:#9ca3af;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:
+    radial-gradient(circle at 20% 20%,rgba(0,247,255,.15),transparent 40%),
+    radial-gradient(circle at 80% 80%,rgba(255,77,154,.15),transparent 40%),
+    #020617;
+  font-family:'Inter',sans-serif;
+  color:var(--text);
+}
+
+/* ===== SECTION ===== */
+.customer-support{
+  padding:100px 20px;
+}
+
+.cs-head{
+  text-align:center;
+  max-width:700px;
+  margin:0 auto 70px;
+}
+.cs-head h2{
+  font-size:2.6rem;
+  font-weight:700;
+  background:linear-gradient(135deg,var(--neon),var(--purple));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.cs-head p{
+  margin-top:15px;
+  color:var(--muted);
+  line-height:1.7;
+}
+
+/* GRID */
+.cs-grid{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+}
+
+/* CARD */
+.cs-card{
+  position:relative;
+  padding:40px 30px;
+  border-radius:26px;
+  background:linear-gradient(180deg,var(--glass),rgba(255,255,255,.02));
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 30px 70px rgba(0,0,0,.7);
+  transition:.45s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+
+.cs-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent,rgba(0,247,255,.15),transparent);
+  opacity:0;
+  transition:.45s;
+}
+
+.cs-card:hover{
+  transform:translateY(-14px) scale(1.02);
+  box-shadow:0 0 80px rgba(0,247,255,.35);
+}
+
+.cs-card:hover::before{
+  opacity:1;
+}
+
+/* ICON */
+.cs-icon{
+  width:72px;
+  height:72px;
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  margin-bottom:25px;
+  color:#000;
+}
+
+.whatsapp{background:linear-gradient(135deg,#25D366,#1ebe57)}
+.telegram{background:linear-gradient(135deg,#2AABEE,#229ED9)}
+.form{background:linear-gradient(135deg,var(--pink),var(--purple))}
+
+/* TEXT */
+.cs-card h3{
+  font-size:1.3rem;
+  margin-bottom:10px;
+}
+.cs-card p{
+  font-size:.95rem;
+  color:#cbd5f5;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+
+/* BUTTON */
+.cs-card a{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:14px 28px;
+  border-radius:999px;
+  background:linear-gradient(135deg,var(--pink),#ff78b7);
+  color:#000;
+  font-weight:600;
+  text-decoration:none;
+  transition:.3s;
+}
+.cs-card a:hover{
+  transform:scale(1.06);
+  box-shadow:0 0 30px rgba(255,77,154,.7);
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .cs-head h2{font-size:2.1rem}
+}
+</style>
+</head>
+
+<body>
+
+<section class="customer-support">
+  <div class="cs-head">
+    <h2>Customer Support</h2>
+    <p>
+      Pusat bantuan modern BayyzBerakDiCelana.  
+      Hubungi kami melalui channel tercepat & ternyaman untuk Anda.
+    </p>
+  </div>
+
+  <div class="cs-grid">
+
+    <div class="cs-card">
+      <div class="cs-icon whatsapp">💬</div>
+      <h3>WhatsApp Support</h3>
+      <p>Chat langsung untuk order, pertanyaan, dan konsultasi cepat tanpa ribet.</p>
+      <a href="https://wa.me/6285811696114" target="_blank">Mulai Chat →</a>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-icon telegram">✈️</div>
+      <h3>Telegram Contact</h3>
+      <p>Alternatif komunikasi modern dengan respon cepat dan ringan.</p>
+      <a href="#" onclick="alert('Tambahkan link Telegram kamu')">Buka Telegram →</a>
+    </div>
+
+    <div class="cs-card">
+      <div class="cs-icon form">@</div>
+      <h3>Contact Form</h3>
+      <p>Kirim pesan detail untuk kebutuhan khusus atau permintaan lanjutan.</p>
+      <a href="#" onclick="alert('Form bisa dihubungkan')">Isi Form →</a>
+    </div>
+
+  </div>
+</section>
+
+</body>
+</html>
